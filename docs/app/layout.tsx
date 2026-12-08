@@ -3,6 +3,7 @@ import { RootProvider } from "fumadocs-ui/provider/next"
 import type { Metadata } from "next"
 import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google"
 import type { ReactNode } from "react"
+import { Analytics } from "@/components/analytics"
 import StaticSearch from "@/components/docs/search-dialog"
 import { SITE } from "@/lib/site"
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${plex.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
         <RootProvider search={{ SearchDialog: StaticSearch }}>{children}</RootProvider>
+        <Analytics />
       </body>
     </html>
   )

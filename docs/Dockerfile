@@ -12,7 +12,13 @@ COPY docs docs
 COPY template/findplate.json template/findplate.json
 COPY template/.ruler/skills template/.ruler/skills
 COPY presets presets
-ENV NEXT_TELEMETRY_DISABLED=1
+# Inlined into the browser bundle by next build, so they are build args.
+ARG NEXT_PUBLIC_UMAMI_URL NEXT_PUBLIC_UMAMI_WEBSITE_ID NEXT_PUBLIC_GLITCHTIP_DSN NEXT_PUBLIC_OBS_ENVIRONMENT
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    NEXT_PUBLIC_UMAMI_URL=$NEXT_PUBLIC_UMAMI_URL \
+    NEXT_PUBLIC_UMAMI_WEBSITE_ID=$NEXT_PUBLIC_UMAMI_WEBSITE_ID \
+    NEXT_PUBLIC_GLITCHTIP_DSN=$NEXT_PUBLIC_GLITCHTIP_DSN \
+    NEXT_PUBLIC_OBS_ENVIRONMENT=$NEXT_PUBLIC_OBS_ENVIRONMENT
 RUN pnpm --filter findplate-docs build
 
 FROM node:24-alpine AS runner
